@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Wie Ambiten Datenbanken und Collections pro Mandant trennt und wie Ihre Anwendung Zugriffe über Mandantengrenzen hinweg freigibt.">
+
+  <meta property="og:title" content="Ambiten Core v1.4.0 – Mandantenisolierung und sichere Beziehungen | Abinod">
+
+  <meta property="og:description" content="Wie Ambiten Datenbanken und Collections pro Mandant trennt und wie Ihre Anwendung Zugriffe über Mandantengrenzen hinweg freigibt.">
+
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="og:image" content="https://www.abinod.de/assets/og-abinod.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="twitter:title" content="Ambiten Core v1.4.0 – Mandantenisolierung und sichere Beziehungen | Abinod">
+
+  <meta name="twitter:description" content="Wie Ambiten Datenbanken und Collections pro Mandant trennt und wie Ihre Anwendung Zugriffe über Mandantengrenzen hinweg freigibt.">
+
+  <meta name="twitter:image" content="https://www.abinod.de/assets/og-abinod.png">
+
+  <title>
+    Ambiten Core v1.4.0 – Mandantenisolierung und sichere Beziehungen | Abinod
+  </title>
+
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../assets/language-switcher.css" data-abinod-lang-switcher="style">
+    <script src="https://com.pureconsent.de/consent.js" data-site="20169897-e478-431c-a1e3-1e2fff2826bb" defer=""></script>
+
+<link rel="canonical" href="https://www.abinod.de/blog/ambiten-v1.4.0-introuduce-tenantIsolation-&amp;-relationship/">
+<link rel="alternate" hreflang="en" href="https://www.abinod.com/blog/ambiten-v1.4.0-introuduce-tenantIsolation-&amp;-relationship/">
+<link rel="alternate" hreflang="de-DE" href="https://www.abinod.de/blog/ambiten-v1.4.0-introuduce-tenantIsolation-&amp;-relationship/">
+<link rel="alternate" hreflang="x-default" href="https://www.abinod.com/blog/ambiten-v1.4.0-introuduce-tenantIsolation-&amp;-relationship/">
+<meta property="og:url" content="https://www.abinod.de/blog/ambiten-v1.4.0-introuduce-tenantIsolation-&amp;-relationship/">
+<link rel="stylesheet" href="/assets/navigation.css">
+<script src="/assets/navigation.js" defer=""></script>
+<link rel="stylesheet" href="/assets/footer.css">
+<link rel="icon" type="image/svg+xml" href="/assets/abinod-assets/abinod-favi-64x64.svg"><link rel="icon" type="image/png" sizes="16x16" href="/assets/abinod-assets/abinod-favi-16x16.png"><link rel="icon" type="image/png" sizes="64x64" href="/assets/abinod-assets/abinod-favi-64x64.png"><link rel="apple-touch-icon" href="/assets/abinod-assets/abinod-icon-256x256.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#10161d">
+</head>
+
+<body id="top">
+  <header class="site-header page-header">
+    <a class="brand" href="../../" aria-label="Abinod Startseite">
+      <img src="../../assets/abinod-mark.svg" alt="">
+      <span>Abinod</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-navigation" aria-label="Hauptnavigation"><div class="nav-group"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-panel-0">Produkte</button><div class="nav-panel" id="nav-panel-0" hidden=""><a href="/products/">Alle Produkte</a><a href="/docs/">Ambiten</a><a href="https://verinodo.com/">VeriNodo</a><a href="https://pureconsent.de/">PureConsent</a><a href="/ecosystem/">Ökosystem</a><a href="/dongo/">Dongo Adblocker</a></div></div><div class="nav-group"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-panel-1">Leistungen</button><div class="nav-panel" id="nav-panel-1" hidden=""><a href="/solutions/">Technologie &amp; Entwicklung</a><a href="/printing/">Digital- &amp; Siebdruck</a><a href="/contact/">Projekt anfragen</a></div></div><div class="nav-group"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-panel-2">Unternehmen</button><div class="nav-panel" id="nav-panel-2" hidden=""><a href="/impressum/">Impressum</a><a href="/about/">Über Abinod</a><a href="/founder/">Gründer</a><a href="/mission/">Leitbild</a><a href="/brand-essence/">Markenessenz</a><a href="/contact/">Kontakt</a><details class="nav-panel-utility"><summary>Datenschutz</summary><div class="nav-privacy-links"><a href="/privacy/">Datenschutzerklärung</a><a href="/dongo/privacy/">Dongo Datenschutzerklärung</a></div></details></div></div><div class="nav-group"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-panel-3">Wissen</button><div class="nav-panel" id="nav-panel-3" hidden=""><a href="/documentation/">Dokumentation</a><a href="/blog/">Blog</a></div></div><a class="nav-enterprise" href="/contact/#enterprise">Enterprise</a></nav>
+
+    <div class="header-actions">
+      <button class="header-button guide-toggle" type="button" data-guide-toggle="">
+        Leitfaden
+      </button>
+
+      <button class="header-button" type="button" data-theme-toggle="">
+        Dunkel
+      </button>
+
+      <button class="header-button menu-toggle" type="button" data-menu-toggle="" aria-controls="primary-navigation" aria-label="Navigation öffnen" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <article class="blog-article">
+      <header class="blog-article-hero">
+        <p class="eyebrow">Ambiten – Veröffentlichung</p>
+
+        <h1>
+          Ambiten Core v1.4.0 – Mandantenisolierung und sichere Beziehungen</h1>
+        <p>Wie Ambiten Datenbanken und Collections pro Mandant trennt und wie Ihre Anwendung Zugriffe über Mandantengrenzen hinweg freigibt.</p>
+
+        <div class="article-author-block">
+          <img src="../../assets/author-emmanuel.jpg" alt="Emmanuel Nodolomwanyi" width="56" height="56">
+
+          <div>
+            <span>Verfasst von</span>
+            <strong>Emmanuel Nodolomwanyi</strong>
+          </div>
+        </div>
+
+        <div class="article-meta article-meta-rich">
+          <span>Produktaktualisierung</span>
+
+          <span>
+            <time datetime="2026-12-13">
+              13. Dezember 2026
+            </time>
+          </span>
+
+          <span>8 Minuten Lesezeit</span>
+
+          <button class="article-share-button" type="button" data-share-button="" aria-label="Diesen Artikel teilen">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 5l-8 4.5M8 14.5l8 4.5"></path>
+              <circle cx="18" cy="4" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="20" r="3"></circle>
+            </svg>
+
+            <span>Teilen</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="blog-article-body">
+        <p>Ambiten Core v1.4.0 verknüpft die Mandantenkennung, die Registrierung von Modellen und den Datenzugriff enger miteinander. Für jedes Modell lässt sich jetzt festlegen, welche Datenbank oder Collection ein Mandant verwenden darf.</p>
+        <p>Mit <code>modelKey</code> erhält jedes registrierte Modell eine stabile logische Kennung. Verweist ein Datensatz auf einen anderen Mandanten, muss die Anwendung den Zugriff ausdrücklich erlauben.</p>
+        <p>Diese Regeln ergänzen den bestehenden Ausführungskontext von Ambiten. Sie greifen bei der Auswahl des Speicherorts und beim Auflösen von Beziehungen.</p>
+        <blockquote>Eine Referenz zeigt, zu welchem Mandanten ein Dokument gehört. Ob die Anwendung es lesen darf, entscheidet sie anhand ihrer Zugriffsregeln.</blockquote>
+        <h2>Mandanten auf Modellebene trennen</h2>
+        <p>Manche Anwendungen nutzen eine gemeinsame Datenbank mit eigenen Collections pro Mandant. Andere stellen jedem Mandanten eine eigene Datenbank bereit. Auch innerhalb einer Anwendung können sich diese Anforderungen je nach Modell unterscheiden.</p>
+        <p>Ambiten ermittelt den Mandanten bereits über den Ausführungskontext und verwaltet die zugehörigen Ressourcen. Neu ist die Möglichkeit, bei der Modellkonfiguration eine verbindliche Zuordnung zu hinterlegen. Ambiten prüft bei jedem Zugriff, ob der ermittelte Namensraum zu dieser Zuordnung passt.</p>
+        <h3>Eine Datenbank pro Mandant</h3>
+        <p>Im folgenden Beispiel legt die Richtlinie für jeden Mandanten eine eigene Datenbank fest.</p>
+        <pre><code>const tenantIsolation = {
+  mode: "database",
+  databases: {
+    tenant1: "ambiten_tenants_1",
+    tenant2: "ambiten_tenants_2"
+  }
+};</code></pre>
+        <p>Für <code>tenant1</code> muss die Operation auf <code>ambiten_tenants_1</code> zugreifen. Ergibt die Auflösung einen anderen Datenbanknamen, bricht Ambiten den Vorgang ab. Damit steht die Zuordnung an einer zentralen Stelle im Modell und muss nicht in jedem Teil der Anwendung einzeln umgesetzt werden.</p>
+        <h3>Eine Collection pro Mandant</h3>
+        <p>Bei einer gemeinsamen Datenbank gibt die Richtlinie sowohl deren Namen als auch die zulässige Collection für jeden Mandanten vor.</p>
+        <pre><code>const tenantIsolation = {
+  mode: "collection",
+  database: "ambiten_shared",
+  collections: {
+    tenant1: "tenant1_users",
+    tenant2: "tenant2_users"
+  }
+};</code></pre>
+        <p>Beide Mandanten nutzen <code>ambiten_shared</code>. Für den ersten ist nur <code>tenant1_users</code> zulässig, für den zweiten nur <code>tenant2_users</code>. In beiden Betriebsarten muss der tatsächlich ermittelte Speicherort mit der Modellkonfiguration übereinstimmen.</p>
+        <h3>Prüfung zur Laufzeit</h3>
+        <p>Fehlt eine Zuordnung oder weichen Mandant, Datenbank oder Collection von der Richtlinie ab, lehnt Ambiten die Operation mit einem <code>TenantIsolationError</code> ab. Über den Fehlercode <code>AMBITEN_TENANT_ISOLATION</code> kann die Anwendung den Fehler unabhängig vom Wortlaut der Meldung erkennen.</p>
+        <p>Im Zweifel bleibt der Zugriff gesperrt. Die Anwendung muss eingehende Anfragen weiterhin authentifizieren, die Mandantenkennung an der Vertrauensgrenze prüfen und die Berechtigungen des Aufrufers kontrollieren.</p>
+        <h2>Stabile Modellkennungen mit modelKey</h2>
+        <p>Der Name einer Collection beschreibt den Speicherort. Die fachliche Rolle eines Modells kann dagegen gleich bleiben, wenn eine Collection umbenannt wird oder das Modell in unterschiedlichen Speicherstrukturen zum Einsatz kommt.</p>
+        <p>Mit <code>modelKey</code> lässt sich ein registriertes Modell unabhängig vom Namen seiner Collection identifizieren.</p>
+        <pre><code>const tenantModel = Model&lt;TenantDocument&gt;({
+  modelKey: "TenantModel",
+  collectionName: "tenants",
+  schema: tenantSchema,
+  provider: database,
+  tenantIsolation: {
+    mode: "database",
+    databases: {
+      tenant1: "ambiten_tenants_1",
+      tenant2: "ambiten_tenants_2"
+    }
+  }
+});</code></pre>
+        <p>Hier bezeichnet <code>TenantModel</code> das logische Modell und <code>tenants</code> die Collection. Gerade in größeren Anwendungen vereinfacht eine stabile Kennung die Registrierung und Auflösung von Beziehungen zwischen Modellen.</p>
+        <p>Welche Zugriffe zulässig sind, bestimmen weiterhin die Isolationsrichtlinie und die Autorisierung der jeweiligen Beziehung.</p>
+        <h2>Beziehungen im Mandantenkontext</h2>
+        <p>Ein Benutzer gehört zu einer Organisation, eine Bestellung verweist auf einen Kunden. In einer mandantenfähigen Anwendung können sich beide Datensätze im selben Mandanten befinden oder bewusst über Mandantengrenzen hinweg verknüpft sein.</p>
+        <p>Für diese beiden Fälle führt Version 1.4.0 eigene Regeln ein. Sie unterscheiden zwischen der Identifikation des Ziels und der Erlaubnis, es zu lesen.</p>
+        <h3>Dokumente mit TenantReference adressieren</h3>
+        <p>Eine <code>TenantReference</code> kombiniert die Kennung des Mandanten mit der Kennung des Dokuments.</p>
+        <pre><code>export interface TenantReference&lt;Id = unknown&gt; {
+  readonly tenantId: string;
+  readonly documentId: Id;
+}</code></pre>
+        <p>Die Dokumentkennung allein ist unter Umständen nur innerhalb eines Mandanten eindeutig. Erst die Kombination beschreibt das Ziel im richtigen Kontext. Die Anwendung benötigt weiterhin eine Zugriffsberechtigung. Zum Erstellen und Prüfen solcher Referenzen stellt Ambiten <code>createTenantRef</code> und <code>isTenantRef</code> bereit.</p>
+        <h3>Geltungsbereich einer Beziehung</h3>
+        <p>Über <code>scope</code> legt das Modell fest, wie weit eine Beziehung reichen darf.</p>
+        <pre><code>export interface Relationship&lt;T = Record&lt;string, unknown&gt;&gt; {
+  readonly ref: string;
+  readonly localField: keyof T;
+  readonly scope?: "same-tenant" | "cross-tenant";
+}</code></pre>
+        <ul><li><code>same-tenant</code> beschränkt die Beziehung auf den aktuellen Mandanten.</li><li><code>cross-tenant</code> erlaubt es, eine Freigabe für den Zugriff auf ein Dokument eines anderen Mandanten anzufragen.</li></ul>
+        <p>Auch bei <code>cross-tenant</code> muss die Anwendung den konkreten Lesezugriff genehmigen. So bleibt die Definition der Beziehung unabhängig von den fachlichen Zugriffsregeln.</p>
+        <h2>Mandantenübergreifende Zugriffe ausdrücklich autorisieren</h2>
+        <p>Gemeinsam genutzte Ressourcen, delegierte Rechte oder Vereinbarungen zwischen Mandanten können einen Zugriff rechtfertigen. Die dafür maßgeblichen Geschäftsregeln kennt die Anwendung.</p>
+        <p>Über die Schnittstelle <code>CrossTenantRelationshipAuthorizer</code> kann sie dem Modell einen <code>relationshipAuthorizer</code> übergeben, der jede Anfrage prüft.</p>
+        <h3>Welche Angaben erhält die Anwendung?</h3>
+        <pre><code>export interface CrossTenantRelationshipRequest {
+  readonly operation: "read";
+  readonly sourceTenantId: string;
+  readonly targetTenantId: string;
+  readonly documentId: unknown;
+  readonly ref: string;
+  readonly localField: string;
+}
+
+export type CrossTenantRelationshipAuthorizer = (
+  request: CrossTenantRelationshipRequest
+) => Promise&lt;boolean&gt; | boolean;</code></pre>
+        <p>Die Anfrage enthält den Quell- und Zielmandanten, die Dokumentkennung, das referenzierte Modell und das lokale Feld. Die Operation ist ausdrücklich als Lesezugriff gekennzeichnet. Die Anwendung kann damit einen Berechtigungsdienst, eine Zugriffsliste oder eine andere vertrauenswürdige Quelle abfragen.</p>
+        <h3>Die Anwendung trifft die Entscheidung</h3>
+        <p>Das folgende Beispiel delegiert die Prüfung an einen anwendungseigenen Dienst. Wie dieser Dienst die Berechtigungen ermittelt, hängt von den Regeln der jeweiligen Anwendung ab.</p>
+        <pre><code>const relationshipAuthorizer = async (request) =&gt; {
+  if (request.operation !== "read") {
+    return false;
+  }
+
+  return applicationAuthorizationService.canReadRelationship({
+    sourceTenantId: request.sourceTenantId,
+    targetTenantId: request.targetTenantId,
+    documentId: request.documentId,
+    modelKey: request.ref,
+    localField: request.localField
+  });
+};</code></pre>
+        <p>Der Callback darf synchron oder asynchron arbeiten. Nur der Rückgabewert <code>true</code> gibt die Abfrage frei.</p>
+        <h3>Was passiert ohne Freigabe?</h3>
+        <p>Der Geltungsbereich muss zur Anfrage passen, der Quellmandant muss aus dem vertrauenswürdigen Ausführungskontext stammen und die Anwendung muss den Lesezugriff ausdrücklich genehmigen. Fehlt die Prüfung, lehnt sie die Anfrage ab oder liefert sie kein eindeutiges positives Ergebnis, bleibt der Zugriff gesperrt.</p>
+        <p>Ambiten stellt dafür <code>authorizeRelationshipLookup</code> bereit. Fehler beim Zugriff auf Beziehungen signalisiert <code>RelationshipAccessError</code> mit dem Code <code>AMBITEN_RELATIONSHIP_ACCESS</code>.</p>
+        <blockquote>Eine Beziehung beschreibt, wie Datensätze miteinander verknüpft sind. Wer dieser Verknüpfung folgen darf, entscheidet die Anwendung.</blockquote>
+        <h2>Wie die Prüfungen zusammenspielen</h2>
+        <p>Angenommen, zwei Mandanten haben jeweils eine eigene Datenbank mit einer Benutzer-Collection. Ein Datensatz des ersten Mandanten verweist auf einen Benutzer des zweiten. Wie lässt sich dieser Verweis sicher auflösen?</p>
+        <ol><li>Der Ausführungskontext bestimmt den Quellmandanten.</li><li>Die Isolationsrichtlinie ordnet jedem Mandanten seine Datenbank zu.</li><li>Der Modellschlüssel identifiziert das Zielmodell. Die Referenz benennt den Zielmandanten und das Dokument.</li><li>Der Geltungsbereich der Beziehung entscheidet, ob eine mandantenübergreifende Anfrage zulässig ist.</li><li>Die Anwendung prüft, ob sie genau diesen Lesezugriff gestattet.</li></ol>
+        <p>Eine gültige Referenz kann die Modellisolierung nicht umgehen. Auch wenn die Datenbank korrekt zugeordnet ist, bleibt die Freigabe für den Zugriff auf das fremde Dokument erforderlich.</p>
+        <h2>Fehler gezielt untersuchen</h2>
+        <p>Die Fehlercodes helfen bei der Überwachung und bei Integrationstests. Bei <code>AMBITEN_TENANT_ISOLATION</code> prüfen Sie die Zuordnung von Mandant, Datenbank und Collection. Bei <code>AMBITEN_RELATIONSHIP_ACCESS</code> prüfen Sie den Geltungsbereich der Beziehung und die Entscheidung des Autorisierungsdienstes.</p>
+        <h2>Kompatibilität mit der bisherigen Architektur</h2>
+        <code>AmbitenContext</code> transportiert weiterhin die Mandanten- und Anfragekennung sowie die Namen von Datenbank und Collection. Die bestehende Infrastruktur verwaltet die Mandantenkonfiguration und die Datenbankressourcen.
+        <p>Die neue Richtlinie ergänzt die Prüfung des Namensraums am Modell. Anwendungen mit gemeinsamer Datenbank können einzelne Collections zuordnen. Anwendungen mit getrennten Datenbanken hinterlegen die jeweilige Datenbankzuordnung. Die bisherigen Aufgaben von Modell und Provider bleiben dabei erhalten.</p>
+        <h2>Paketversionen im Ambiten-Ökosystem</h2>
+        <p>Core und die einzelnen Adapter haben eigene Versionsnummern. Zu diesem Release gehören folgende Veröffentlichungen.</p>
+        <ul>
+          <li><code>@ambiten/core</code> — v1.4.0</li>
+          <li><code>@ambiten/adapter-runtime</code> — v3.0.0</li>
+          <li><code>@ambiten/adapter-express</code> — v1.0.4</li>
+          <li><code>@ambiten/adapter-fastify</code> — v1.0.7</li>
+          <li><code>@ambiten/adapter-graphql</code> — v2.0.3</li>
+          <li><code>@ambiten/adapter-lambda</code> — v1.0.4</li>
+          <li><code>@ambiten/adapter-nestjs</code> — v1.0.4</li>
+        </ul>
+        <p>Diese ergänzenden Pakete lagen bereits in den angegebenen Versionen vor.</p>
+        <ul>
+          <li><code>@ambiten/adapter-types</code> — v1.0.2</li>
+          <li><code>@ambiten/create</code> — v1.0.1</li>
+          <li><code>@ambiten/logger</code> — v1.0.1</li>
+        </ul>
+        <p>Ein Update von Core aktualisiert separat installierte Adapter nicht automatisch. Prüfen Sie beim Umstieg für jedes Paket die Versionshinweise, insbesondere für die neue Hauptversion der Adapter-Laufzeitumgebung.</p>
+        <h2>Ambiten Core v1.4.0 installieren</h2>
+        <p>So installieren Sie Core mit pnpm.</p>
+        <pre><code>pnpm add @ambiten/core@1.4.0</code></pre>
+        <p>Alternativ können Sie npm verwenden.</p>
+        <pre><code>npm install @ambiten/core@1.4.0</code></pre>
+        <p>Für Express installieren Sie den zugehörigen Adapter wie folgt.</p>
+        <pre><code>pnpm add @ambiten/adapter-express@1.0.4</code></pre>
+        <p>Wählen Sie für Fastify, GraphQL, Lambda und NestJS ebenfalls die zur jeweiligen Integration passende Paketversion.</p>
+        <h3>Isolationsrichtlinie überprüfen</h3>
+        <ul><li>Wählen Sie je nach Speicherstruktur eine eigene Datenbank oder Collection pro Mandant.</li><li>Prüfen Sie für jeden Mandanten, ob die Zuordnung in <code>tenantIsolation</code> mit dem tatsächlich ermittelten Namensraum übereinstimmt.</li><li>Behandeln Sie Abweichungen als Konfigurations- oder Isolationsfehler. Vermeiden Sie automatische Umleitungen auf andere Namensräume.</li></ul>
+        <h3>Berechtigungen für Beziehungen überprüfen</h3>
+        <ul><li>Vergeben Sie bei Bedarf stabile Modellkennungen über <code>modelKey</code>.</li><li>Legen Sie für mandantenübergreifende Beziehungen den Geltungsbereich ausdrücklich fest.</li><li>Hinterlegen Sie einen <code>relationshipAuthorizer</code>, der nur bei einer zulässigen Abfrage <code>true</code> zurückgibt.</li><li>Prüfen Sie, wo Ihre Anwendung Anfragen authentifiziert, den Mandanten ermittelt und Zugriffe freigibt.</li></ul>
+        <h2>Dokumentation und Integrationstests</h2>
+        <p>Die Dokumentation zu v1.4.0 erläutert die Zuordnung von Datenbanken und Collections, die Modellregistrierung und das Zusammenspiel von Referenzen und Ausführungskontext. Vergleichen Sie die Beispiele mit Ihrer Konfiguration und prüfen Sie in Integrationstests, ob die Anwendung auch bei einer gültigen Referenz einen unzulässigen Zugriff abweist.</p>
+        <h2>Von der Mandantenkonfiguration zum kontrollierten Zugriff</h2>
+        <p>Für eine mandantenfähige Anwendung sind drei Fragen entscheidend. In wessen Auftrag läuft die Anfrage? Auf welche Datenbank oder Collection darf das Modell zugreifen? Und unter welchen Bedingungen darf es einer Beziehung zu einem anderen Mandanten folgen?</p>
+        <p>Ambiten Core v1.4.0 macht diese Entscheidungen im Modell und im Anwendungscode nachvollziehbar. Die Zuordnung begrenzt den Speicherort, der Modellschlüssel identifiziert das Modell und die Referenz beschreibt das Zieldokument. Den konkreten Zugriff gibt die Anwendung frei.</p>
+        <p>Weitere Informationen finden Sie in der <a href="/docs/">Ambiten-Dokumentation</a>, im <a href="https://github.com/AmbitenHQ/ambiten">Quellcode auf GitHub</a> und bei <a href="https://www.npmjs.com/package/@ambiten/core">@ambiten/core auf npm</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="corporate-footer" aria-label="Abinod – Unternehmensinformationen"><div class="cf-inner">
+ <div class="cf-intro"><div><a class="brand" href="/" aria-label="Abinod Startseite"><img src="/assets/abinod-mark.svg" width="34" height="34" alt=""><span>Abinod</span></a><p class="cf-statement">Software, technische Lösungen und professioneller Druck. Eigenständige Produkte. Eine gemeinsame Grundlage.</p></div><div class="cf-contact">
+          <span class="cf-kicker">Ihr nächstes Projekt beginnt hier</span>
+          <a class="cf-cta" href="/contact/">Sprechen wir darüber <span aria-hidden="true">↗</span>
+          </a>
+          <a href="tel:+4915901291098">(+49) 15901291098</a>
+          <a href="mailto:contact&#64;abinod.com">contact(at)abinod.com</a>
+        </div></div>
+ <div class="cf-groups" role="navigation" aria-label="Fußzeilennavigation"><section class="cf-group"><h2>Produkte</h2><ul><li><a href="/docs/">Ambiten</a></li><li><a href="https://verinodo.com/">VeriNodo</a></li><li><a href="https://pureconsent.de/">PureConsent</a></li><li><a href="/dongo/">Dongo Adblocker</a></li>
+            <li><a href="/products/">Alle Produkte</a></li><li><a href="/ecosystem/">Ökosystem</a></li></ul></section><section class="cf-group"><h2>Leistungen</h2><ul><li><a href="/solutions/">Technische Lösungen</a></li><li><a href="/printing/">Digital- &amp; Siebdruck</a></li><li><a href="/contact/#enterprise">Enterprise-Anfragen</a></li><li><a href="/contact/">Projekt besprechen</a></li></ul></section><section class="cf-group"><h2>Unternehmen</h2><ul><li><a href="/about/">Über Abinod</a></li><li><a href="/founder/">Gründer</a></li><li><a href="/mission/">Leitbild</a></li><li><a href="/brand-essence/">Markenessenz</a></li></ul></section><section class="cf-group"><h2>Wissen &amp; Kontakt</h2><ul><li><a href="/documentation/">Dokumentation</a></li><li><a href="/blog/">Blog &amp; Einblicke</a></li><li><a href="mailto:support&#64;abinod.com">Produktsupport</a></li><li><a href="/contact/">Kontakt</a></li></ul></section></div>
+ <div class="cf-bottom"><p>© 2026 Abinod. Alle Rechte vorbehalten.</p><div class="cf-utility"><a href="/impressum/">Impressum</a><a href="/privacy/">Datenschutzerklärung</a><a href="#top">Nach oben <span aria-hidden="true">↑</span></a><div class="cf-languages" role="group" aria-label="Sprache wählen"><a href="https://www.abinod.com/blog/ambiten-v1.4.0-introuduce-tenantIsolation-&amp;-relationship/" lang="en" hreflang="en">English</a><a href="https://www.abinod.de/blog/ambiten-v1.4.0-introuduce-tenantIsolation-&amp;-relationship/" lang="de" hreflang="de" aria-current="page">Deutsch</a></div></div></div>
+ </div></footer>
+
+  <script src="../../assets/site.js" defer=""></script>
+
+
+  <script src="../../assets/language-switcher.js" defer="" data-abinod-lang-switcher="script"></script>
+  </body></html>
